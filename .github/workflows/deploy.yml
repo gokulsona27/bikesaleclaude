@@ -2,7 +2,7 @@ name: Deploy BikeSale to GitHub Pages
 
 on:
   push:
-    branches: ['main']
+    branches: ['main', 'master']
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
 
       - name: Build production bundle
         env:
-          VITE_BASE: /BikeSale/
+          VITE_BASE: /${{ github.event.repository.name }}/
         run: npm run build
 
       - name: Upload GitHub Pages artifact

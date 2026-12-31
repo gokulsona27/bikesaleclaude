@@ -5,11 +5,10 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(({command}) => {
-  // Uses '/BikeSale/' for GitHub Pages builds (or whenever VITE_BASE is set).
-  // Uses './' for portable local previews and root-hosted builds with HashRouter.
-  const base =
-    process.env.VITE_BASE ||
-    (process.env.GITHUB_ACTIONS === 'true' ? '/BikeSale/' : command === 'build' ? './' : '/');
+  // Uses VITE_BASE when provided (set automatically in GitHub Actions to
+  // /<repo-name>/). Defaults to './' on build so HashRouter works under any
+  // GitHub Pages subpath (e.g. /bikesaleclaude/ or /BikeSale/).
+  const base = process.env.VITE_BASE || (command === 'build' ? './' : '/');
 
   return {
     base,
@@ -25,8 +24,9 @@ export default defineConfig(({command}) => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const rootDir = typeof __dirname !== 'undefined' ? __dirname : import.meta.dirname;
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});

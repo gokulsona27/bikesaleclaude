@@ -41,7 +41,7 @@ git push -u origin main
 
 2. Open your repository on GitHub and go to **Settings → Pages → Build and deployment → Source**.
 3. Select **GitHub Actions**.
-4. The workflow in `.github/workflows/deploy.yml` builds the project with `VITE_BASE=/BikeSale/` and publishes `./dist` to `https://<your-username>.github.io/BikeSale/`.
+4. The workflow in `.github/workflows/deploy.yml` automatically sets `VITE_BASE=/${{ github.event.repository.name }}/` and publishes `./dist` to your GitHub Pages URL (for example `https://gokulsona27.github.io/bikesaleclaude/`).
 
 ## Disclaimer
 
