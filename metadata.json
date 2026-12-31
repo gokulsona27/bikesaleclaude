@@ -1,0 +1,6 @@
+{
+  "name": "BikeSale",
+  "description": "Responsive motorcycle e-commerce storefront with Indian Rupee pricing, filters, side-by-side comparison, cart, wishlist, test ride booking, and GitHub Pages deployment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
